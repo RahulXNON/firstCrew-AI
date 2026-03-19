@@ -1,12 +1,16 @@
 import os
+# Some libraries expect an API key even when using a local Ollama server.
+# Using a dummy key is fine when talking to a local OpenAI-compatible endpoint.
 os.environ["OPENAI_API_KEY"] = "dummy"
 
 from crewai import Agent, Task, Crew, LLM
 
-# Initialize the LLM using Ollama via OpenAI-compatible API
+# Initialize the LLM using Ollama via LiteLLM (recommended for Ollama provider).
+# NOTE: Ollama's LiteLLM provider expects the base URL to be the server root.
+# (litellm will append the correct `api/generate` path internally.)
 llm = LLM(
-    model="llama3:latest",
-    base_url="http://localhost:11434/v1"
+    model="ollama/llama3:latest",
+    base_url="http://localhost:11434",
 )
 
 # Create an agent

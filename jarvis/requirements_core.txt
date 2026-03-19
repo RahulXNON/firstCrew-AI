@@ -1,0 +1,15 @@
+crewai[tools]==1.11.0
+litellm
+fastapi
+uvicorn
+chromadb
+playwright
+apscheduler
+requests
+psutil
+speechrecognition
+pyttsx3
+numpy
+torch
+transformers
+huggingface-hub

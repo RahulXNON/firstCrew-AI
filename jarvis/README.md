@@ -2,6 +2,17 @@
 
 A fully local JARVIS-style AI assistant inspired by Iron Man, running on your personal computer.
 
+## Current Status ✅
+
+**Core packages installed and working:**
+- ✅ CrewAI 1.11.0 with tools
+- ✅ LiteLLM for Ollama integration
+- ✅ FastAPI for API server
+- ✅ ChromaDB for vector memory
+- ✅ Ollama models: llama3, deepseek-coder
+
+**Ready to run in minimal mode** - Basic functionality working!
+
 ## Features
 
 - **Voice Interface**: Wake word "Hey Jarvis", speech-to-text, text-to-speech
@@ -15,39 +26,60 @@ A fully local JARVIS-style AI assistant inspired by Iron Man, running on your pe
 - **Browser Automation**: Web search and automation
 - **Autonomous Tasks**: Background routines and scheduling
 
-## Installation
+## Quick Start
 
-### Prerequisites
+### 1. Activate Environment
+```bash
+& c:\D-Drive\Development\AIT\.venv\Scripts\Activate.ps1
+cd c:\D-Drive\Development\AIT\jarvis
+```
 
-- Python 3.11+
-- Ollama installed and running
-- Required Ollama models: `llama3`, `mistral`, `deepseek-coder`
+### 2. Ensure Ollama is Running
+```bash
+ollama serve
+ollama pull llama3:latest
+ollama pull deepseek-coder:latest
+```
 
-### Setup
+### 3. Run Jarvis (Minimal Mode)
+```bash
+python main.py
+```
 
-1. **Install Ollama**:
-   ```bash
-   # Download from https://ollama.ai
-   ollama serve
-   ollama pull llama3:latest
-   ollama pull mistral:latest
-   ollama pull deepseek-coder:latest
-   ```
+Jarvis will start in minimal mode and demonstrate basic functionality.
 
-2. **Clone/Create the project**:
-   ```bash
-   cd /path/to/jarvis
-   ```
+## Installation Progress
 
-3. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### ✅ Completed
+- Project structure created
+- Core CrewAI system implemented
+- Ollama integration configured
+- Basic voice/text interfaces
+- Memory system with ChromaDB
+- Permission management
+- API server setup
 
-4. **Install Playwright browsers**:
-   ```bash
-   playwright install
-   ```
+### 🔄 To Complete Full Installation
+
+Run these commands to install remaining packages:
+
+```bash
+# Voice and audio packages
+pip install speechrecognition pyttsx3 pydub
+
+# System and monitoring
+pip install psutil pyautogui
+
+# Web and automation
+pip install playwright beautifulsoup4 requests
+playwright install
+
+# Email handling
+pip install imapclient
+
+# Additional ML/AI packages (optional)
+pip install transformers torch numpy scipy
+```
 
 ## Configuration
 

@@ -1,0 +1,14 @@
+{
+  "models": [
+    {
+      "title": "Llama3 Local",
+      "provider": "ollama",
+      "model": "llama3:latest"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Llama3 Local",
+    "provider": "ollama",
+    "model": "llama3:latest"
+  }
+}
